@@ -11,7 +11,7 @@ A web application that lets users log their daily mood with a short note and vie
 - **Interactive Monthly Calendar:** Sun–Sat grid handling varying month lengths and leap years, highlighting today's date, marking logged days with their mood colour and a note indicator dot, and providing Previous, Today, and Next month navigation.
 - **Legend Mood Filter:** Click any mood in the legend to highlight matching days on the calendar and click again to clear the filter.
 - **Emotional Pattern Insights:** Dynamically calculates total monthly entries, most frequent mood, current consecutive-day logging streak, a pure-CSS mood distribution bar and percentage breakdown, and a chronological Recent Notes Feed for the viewed month.
-- **Persistence & Controls:** Saves entries by `YYYY-MM-DD` key and theme preference (`light` / `dark`) in `localStorage`, and includes Load Sample Data, Export as JSON, and Clear All Data (via an accessible `<dialog>` confirmation modal).
+- **Data Persistence & Controls:** Saves mood entries by `YYYY-MM-DD` key and theme preference (`light` / `dark`) in `localStorage`, and includes Load Sample Data and Clear All Data (via an accessible `<dialog>` confirmation modal).
 
 ## Technologies Used
 

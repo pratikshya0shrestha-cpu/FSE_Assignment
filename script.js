@@ -26,7 +26,6 @@
     themeToggleBtn: document.getElementById("theme-toggle-btn"),
     themeLabel: document.getElementById("theme-label"),
     sampleDataBtn: document.getElementById("sample-data-btn"),
-    exportJsonBtn: document.getElementById("export-json-btn"),
     clearDataBtn: document.getElementById("clear-data-btn"),
 
     calendarHeading: document.getElementById("calendar-heading"),
@@ -705,24 +704,6 @@
     showStatus(`Loaded ${addedCount} sample entries for ${MONTH_NAMES[monthIndex]}.`);
   }
 
-  function exportEntriesAsJson() {
-    const count = Object.keys(state.entries).length;
-    if (count === 0) {
-      showStatus("No entries to export yet.", true);
-      return;
-    }
-    const blob = new Blob([JSON.stringify(state.entries, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `moodboard-export-${getTodayKey()}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showStatus("Exported entries as JSON.");
-  }
-
   function bindEvents() {
     dom.themeToggleBtn.addEventListener("click", () => {
       const current = dom.root.getAttribute("data-theme");
@@ -730,7 +711,6 @@
     });
 
     dom.sampleDataBtn.addEventListener("click", loadSampleData);
-    dom.exportJsonBtn.addEventListener("click", exportEntriesAsJson);
 
     dom.clearDataBtn.addEventListener("click", () => {
       if (Object.keys(state.entries).length === 0) {
