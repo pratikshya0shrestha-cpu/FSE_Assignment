@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoodBoard — Daily Mood &amp; Emotional Pattern Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>MoodBoard</h1>
+          <p class="brand-subtitle">Daily mood log and monthly emotional pattern calendar</p>
+        </div>
+      </div>
+
+      <div class="header-actions" role="toolbar" aria-label="App utilities">
+        <button type="button" id="sample-data-btn" class="ghost-btn" title="Populate current month with sample entries">
+          Load Sample Data
+        </button>
+        <button type="button" id="export-json-btn" class="ghost-btn">
+          Export JSON
+        </button>
+        <button type="button" id="clear-data-btn" class="ghost-btn ghost-danger">
+          Clear All
+        </button>
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="primary-column">
+        <section class="card calendar-section" aria-labelledby="calendar-heading">
+          <div class="section-header">
+            <h2 id="calendar-heading"></h2>
+            <div class="calendar-controls" role="group" aria-label="Calendar navigation">
+              <button type="button" id="prev-month-btn" class="secondary-btn" aria-label="Previous month">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Prev</span>
+              </button>
+              <button type="button" id="today-btn" class="secondary-btn">Today</button>
+              <button type="button" id="next-month-btn" class="secondary-btn" aria-label="Next month">
+                <span>Next</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="legend-filter" role="group" aria-label="Filter calendar by mood">
+            <span class="legend-caption">Filter:</span>
+            <div id="legend-list" class="legend-buttons">
+              <button type="button" class="legend-btn" data-mood="radiant" aria-pressed="false">
+                <span class="swatch" data-mood="radiant" aria-hidden="true"></span>
+                <span>Radiant</span>
+              </button>
+              <button type="button" class="legend-btn" data-mood="good" aria-pressed="false">
+                <span class="swatch" data-mood="good" aria-hidden="true"></span>
+                <span>Good</span>
+              </button>
+              <button type="button" class="legend-btn" data-mood="neutral" aria-pressed="false">
+                <span class="swatch" data-mood="neutral" aria-hidden="true"></span>
+                <span>Neutral</span>
+              </button>
+              <button type="button" class="legend-btn" data-mood="stressed" aria-pressed="false">
+                <span class="swatch" data-mood="stressed" aria-hidden="true"></span>
+                <span>Stressed</span>
+              </button>
+              <button type="button" class="legend-btn" data-mood="low" aria-pressed="false">
+                <span class="swatch" data-mood="low" aria-hidden="true"></span>
+                <span>Low</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+
+        <section class="card insights-section" aria-labelledby="insights-heading">
+          <div class="section-header">
+            <h2 id="insights-heading">Emotional Pattern Insights</h2>
+            <span id="insights-month-label" class="muted-label"></span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-title">Total Entries</span>
+              <strong id="stat-total-entries" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Most Frequent</span>
+              <strong id="stat-dominant-mood" class="stat-value">None yet</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-title">Current Streak</span>
+              <strong id="stat-streak" class="stat-value">0 days</strong>
+            </div>
+          </div>
+
+          <div class="distribution-block">
+            <h3>Mood Distribution</h3>
+            <div id="distribution-bar" class="distribution-bar" role="img" aria-label="Monthly mood distribution bar"></div>
+            <ul id="distribution-list" class="distribution-list"></ul>
+          </div>
+
+          <div class="notes-feed-block">
+            <h3>Recent Notes Feed</h3>
+            <p id="notes-empty" class="empty-state" hidden>No entries logged for this month yet.</p>
+            <ul id="notes-feed" class="notes-feed"></ul>
+          </div>
+        </section>
+      </div>
+
+      <aside class="card log-panel" id="log-panel" aria-labelledby="log-panel-heading">
+        <div class="panel-header">
+          <h2 id="log-panel-heading">Log Daily Mood</h2>
+          <span id="entry-state-badge" class="entry-badge" hidden>Saved entry</span>
+        </div>
+
+        <form id="mood-form" novalidate>
+          <div class="form-group">
+            <label for="entry-date">Date</label>
+            <input type="date" id="entry-date" name="date" required>
+            <p id="date-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <fieldset class="mood-fieldset">
+            <legend>How are you feeling?</legend>
+            <div id="mood-selector" class="mood-grid" role="group" aria-describedby="mood-error">
+              <button type="button" class="mood-option" data-mood="radiant" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5"></path>
+                  <path d="M9 9h.01M15 9h.01"></path>
+                </svg>
+                <span>Radiant</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="good" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"></path>
+                  <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                  <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+                <span>Good</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="neutral" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <line x1="9" y1="15" x2="15" y2="15"></line>
+                  <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                  <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+                <span>Neutral</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="stressed" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M8 16l2-1.5 2 1.5 2-1.5 2 1.5"></path>
+                  <line x1="9" y1="9.5" x2="9.01" y2="9.5"></line>
+                  <line x1="15" y1="9.5" x2="15.01" y2="9.5"></line>
+                </svg>
+                <span>Stressed</span>
+              </button>
+              <button type="button" class="mood-option" data-mood="low" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
+                  <line x1="9" y1="9.5" x2="9.01" y2="9.5"></line>
+                  <line x1="15" y1="9.5" x2="15.01" y2="9.5"></line>
+                </svg>
+                <span>Low</span>
+              </button>
+            </div>
+            <p id="mood-error" class="field-error" role="alert" hidden></p>
+          </fieldset>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="entry-note">Short note (optional)</label>
+              <span id="note-counter" class="char-counter">0 / 200</span>
+            </div>
+            <textarea id="entry-note" name="note" rows="4" maxlength="200"></textarea>
+          </div>
+
+          <p id="entry-updated-at" class="updated-meta" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" id="save-entry-btn" class="primary-btn">Save Entry</button>
+            <button type="button" id="delete-entry-btn" class="danger-btn" hidden>Delete</button>
+          </div>
+
+          <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="confirm-modal" class="confirm-modal" aria-labelledby="modal-title" aria-describedby="modal-message">
+    <h2 id="modal-title">Confirm Action</h2>
+    <p id="modal-message" class="modal-message"></p>
+    <div class="modal-actions">
+      <button type="button" id="modal-cancel-btn" class="secondary-btn">Cancel</button>
+      <button type="button" id="modal-confirm-btn" class="danger-btn">Confirm</button>
+    </div>
+  </dialog>
+</body>
+</html>
